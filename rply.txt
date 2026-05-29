@@ -1,0 +1,24 @@
+1. Identitas Proyek
+Nama proyek/aplikasi: CareSync AI (Sistem Informasi Manajemen Klinik & Asisten Diagnostik AI)
+Nama database: db_klinik_ai
+
+2. Fungsi Sistem
+Sistem informasi ini dibangun untuk mendigitalisasi seluruh aktivitas operasional di klinik pratama. Aplikasi ini mengintegrasikan pencatatan data medis pasien secara real-time, mulai dari pendaftaran pasien, pengelolaan jadwal dokter spesialis, penjadwalan janji temu konsultasi, pembuatan rekam medis, hingga penulisan resep obat. Selain mempermudah administrasi, sistem ini berfungsi meminimalisir kesalahan pencatatan riwayat medis dan mempercepat pelayanan dokter kepada pasien melalui integrasi database yang terpusat.
+
+3. Tabel Database dan Fungsinya
+- Tabel Pasien => menyimpan data identitas pasien (id, nama, tanggal_lahir, jenis_kelamin, no_hp, alamat).
+- Tabel Dokter => menyimpan data dokter dan jadwal praktiknya (id, spesialisasi_id, nama, no_hp, jadwal).
+- Tabel Janji Temu => menyimpan transaksi reservasi jadwal konsultasi pasien dengan dokter (id, pasien_id, dokter_id, tanggal, keluhan, status).
+- Tabel Rekam Medis => menyimpan data riwayat diagnosis penyakit dan catatan klinis pemeriksaan (id, janji_id, pasien_id, diagnosis, catatan, tanggal).
+- Tabel Resep Obat => menyimpan data resep obat yang diberikan kepada pasien (id, rekam_id, nama_obat, dosis, aturan_pakai).
+
+4. Penjelasan Apa yang Dibuat 
+Kami membuat sebuah Sistem Informasi Manajemen Klinik berbasis relasional database. Sistem ini dirancang untuk menyelesaikan masalah penumpukan berkas rekam medis manual dengan memindahkannya ke dalam database digital yang aman. Alur kerja aplikasi dimulai dari pencatatan identitas pasien baru pada sistem. Pasien kemudian dapat dibuatkan janji temu dengan dokter spesialis tertentu sesuai keluhan mereka. Setelah konsultasi selesai, dokter akan menginput diagnosis medis ke dalam tabel rekam medis serta mencantumkan resep obat yang langsung terhubung dengan data pasien tersebut. Dengan arsitektur data terintegrasi ini, riwayat pemeriksaan pasien dapat diakses dengan cepat kapan pun dibutuhkan oleh tenaga medis.
+
+
+
+Izin menambahkan pemahaman saya dari bagian relasi kardinalitas tabel yang telah kita rancang di atas:
+
+Relasi Pasien ke Janji Temu: Kardinalitasnya adalah One-to-Many, karena seorang pasien dapat melakukan reservasi janji temu lebih dari satu kali untuk tanggal pemeriksaan yang berbeda.
+Relasi Dokter ke Janji Temu: Memiliki hubungan One-to-Many, yang memungkinkan seorang dokter menangani banyak antrean janji temu dari berbagai pasien.
+Relasi Janji Temu ke Rekam Medis: Dirancang dengan hubungan One-to-One (kunci asing bersifat unik) untuk memastikan satu nomor transaksi janji temu hanya merujuk pada satu berkas diagnosis medis.
